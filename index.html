@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Go On A Date With Me?</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .gif-container img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute;
+            z-index: 100;
+        }
+
+        /* Date Form Section */
+        .form-section {
+            display: none;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #495057;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffccd5;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            color: #495057;
+            background-color: #fff0f3;
+        }
+
+        input:focus {
+            border-color: #ff4d6d;
+        }
+
+        .submit-btn {
+            background-color: #2a9d8f;
+            color: white;
+            width: 100%;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(42, 157, 143, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="questionArea">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWdtcmN0Z3I0M2p6eWZ0ODVwZHBnd29wZndnd3V0NXN0N3p4N3p4ayZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Bear">
+            </div>
+            <h1>Will you go on a date with me? 💖</h1>
+            <div class="btn-container" id="btnContainer">
+                <button id="yesBtn" onclick="showDateForm()">YES</button>
+                <button id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="formArea" class="form-section">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6ZnphZzR3M2t5cWF6Yzh5NDB0bm95NHp1MmticmY3dzFmOHIxeCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/7YOkE7LzWvM6L5jH2d/giphy.gif" alt="Happy Bear">
+            </div>
+            <h1>Yayyy! 🥰 Choose a time!</h1>
+            
+            <form action="https://formsubmit.co/tintinhtay556@gmail.com" method="POST">
+                <input type="hidden" name="_next" value="https://formsubmit.co/thanks">
+                <input type="hidden" name="_subject" value="New Date Proposal Accepted! ❤️">
+                <input type="hidden" name="_captcha" value="false">
+
+                <label for="date">ဘယ်နေ့သွားကြမလဲရှင်? (Date)</label>
+                <input type="date" id="date" name="Date" required>
+
+                <label for="time">ဘယ်အချိန်လဲရှင်? (Time)</label>
+                <input type="time" id="time" name="Time" required>
+
+                <button type="submit" class="submit-btn">အတည်ပြုမယ် (Confirm) ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('btnContainer');
+
+        // NO ခလုတ်ကို နှိပ်ဖို့လုပ်ရင် (သို့) ဖုန်းမှာ ထိလိုက်ရင် ပြေးခိုင်းတာ
+        function moveNoButton() {
+            // Screen အကျယ်အဝန်းကို တွက်ချက်ခြင်း
+            const cardWidth = document.querySelector('.card').clientWidth;
+            const cardHeight = document.querySelector('.card').clientHeight;
+
+            // ခလုတ်ကို ကတ်ပြားရဲ့ အပြင်မထွက်အောင် ဘောင်သတ်မှတ်ပြီး နေရာရွှေ့တာပါ
+            const maxX = cardWidth - noBtn.clientWidth - 40;
+            const maxY = cardHeight - noBtn.clientHeight - 100;
+
+            // Random နေရာ အသစ်ရှာခြင်း
+            // -maxX/2 ကနေ maxX/2 အထိ ရွှေ့ပေးခြင်းဖြင့် ကတ်ပြားအလယ်မှာ နေစေပါတယ်
+            const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
+            const randomY = Math.floor(Math.random() * maxY) - (maxY / 2);
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // ကွန်ပျူတာ Mouse နဲ့ ထိရင်ပြေးမယ်
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        // ဖုန်းနဲ့ နှိပ်ရင်ပြေးမယ်
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // ဖုန်းမှာ နှိပ်လိုက်တဲ့ လုပ်ဆောင်ချက်ကို ပိတ်ပြီး ချက်ချင်း ပြေးခိုင်းတာ
+            moveNoButton();
+        });
+
+        // YES နှိပ်ရင် ရက်စွဲပြဖို့
+        function showDateForm() {
+            document.getElementById('questionArea').style.display = 'none';
+            document.getElementById('formArea').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
